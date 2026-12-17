@@ -1,0 +1,35 @@
+{
+  "name": "research-faculty-portfolio-web",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "webpack serve --config webpack.config.cjs --mode development",
+    "build": "webpack --config webpack.config.cjs --mode production",
+    "check": "webpack --config webpack.config.cjs --mode development --stats errors-only"
+  },
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "dependencies": {
+    "@react-oauth/google": "0.12.1",
+    "axios": "1.7.9",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.28.1"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.17",
+    "@babel/preset-env": "7.29.17",
+    "@babel/preset-react": "7.29.7",
+    "babel-loader": "10.1.1",
+    "css-loader": "7.1.5",
+    "dotenv": "16.4.7",
+    "html-webpack-plugin": "5.6.8",
+    "style-loader": "4.0.0",
+    "webpack": "5.113.0",
+    "webpack-cli": "7.3.1",
+    "webpack-dev-server": "6.1.0"
+  }
+}

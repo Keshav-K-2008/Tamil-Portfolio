@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
+import { createContactMessage, deleteContactMessage, listContactMessages, updateContactMessage } from '../controllers/contactController.js';
+import { requireAdmin } from '../middleware/auth.js';
+import Admin from '../models/Admin.js';
+import { asyncHandler } from '../utils/asyncHandler.js';
+const router = Router();
+const contactLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, message: { message: 'Too many contact submissions. Please try again later.' } });
+const attachAdmin = asyncHandler(async (req, res, next) => { req.admin = await Admin.findById(req.session.adminId).select('email'); next(); });
+router.post('/', contactLimiter, createContactMessage);
+router.get('/admin', requireAdmin, listContactMessages);
+router.patch('/admin/:id', requireAdmin, attachAdmin, updateContactMessage);
+router.delete('/admin/:id', requireAdmin, deleteContactMessage);
+export default router;
